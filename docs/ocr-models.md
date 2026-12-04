@@ -274,9 +274,10 @@ tried, with no failed page. Its mistakes:
   not the Gemma licence.
 
 **`qwen3-vl:4b-instruct`** fits in 5.7 GB, but on 5 real pages it returned valid
-JSON with no rows at all, which nothing in the app catches: those pages would be
-saved empty. On fictional pages it read `HbA1c` as `HbAlc` once and kept a `*`
-marker in the value as well as the marker.
+JSON with no rows at all. Nothing caught that before; a page with no results now
+gets an extraction note on the review screen, whatever the model. On fictional
+pages it read `HbA1c` as `HbAlc` once and kept a `*` marker in the value as well
+as the marker.
 
 ## Ideas not yet tried
 

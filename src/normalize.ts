@@ -481,6 +481,13 @@ export function buildReport(
         );
       }
     }
+    // Models sometimes return a valid reading with no rows for a page that has
+    // them, and nothing else would show it. A page of notes only gets this too.
+    if (page.tests.length === 0) {
+      warnings.push(
+        `p${page.page}: no results were read from this page; check it against the scan`,
+      );
+    }
 
     if (page.continuationText) {
       if (carriedOverTo) {

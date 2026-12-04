@@ -453,6 +453,16 @@ Deno.test("buildReport never puts personal values in warnings", () => {
   );
 });
 
+Deno.test("buildReport warns about a page with no results", () => {
+  const empty = (report: Report) =>
+    report.warnings.filter((w) => w.includes("no results were read"));
+  assertEquals(empty(mergeExample()), []);
+  assertEquals(
+    empty(buildReport(asPages([page({ page: 1 })]), source, miniCatalog)),
+    ["p1: no results were read from this page; check it against the scan"],
+  );
+});
+
 Deno.test("buildReport stamps the version and embeds its pages", () => {
   const report = mergeExample();
   assertEquals(report.schemaVersion, SCHEMA_VERSION);
