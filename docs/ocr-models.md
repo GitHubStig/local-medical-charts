@@ -262,10 +262,10 @@ tried, with no failed page. Its mistakes:
 - On one real page with no results it returned 5 rows, likely an interpretation
   table read as results; some of its 28 extra rows may be rows the reference
   missed.
-- On Test connection's one-line page, its first attempt writes the provider's
-  name and then only blank lines, every time (3 of 3 on 0.40.21). The client
-  stops it as repeating, and the retry passes, so the test takes about 30 s
-  longer. No real or fictional report page did this.
+- On Test connection's old one-line page, its first attempt wrote the provider's
+  name and then only blank lines, every time (3 of 3 on 0.40.21), and the retry
+  passed about 30 s later. The test page now looks like a small report, and the
+  test passes first time in 12–14 s. No real or fictional report page did this.
 - Fictional pages took 53 s a page on Ollama 0.40.21, against 32 s on 0.40.20,
   with the same readings.
 - **Fit:** 7.9 GB loaded, too large for an 8 GB Mac and tight on a 12 GB
