@@ -10,26 +10,26 @@
     "jsr:@std/fs@1.0.24": "1.0.24",
     "jsr:@std/fs@^1.0.24": "1.0.24",
     "jsr:@std/html@^1.0.7": "1.0.7",
-    "jsr:@std/http@1.1.3": "1.1.3",
+    "jsr:@std/http@1.1.4": "1.1.4",
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "jsr:@std/internal@^1.0.14": "1.0.14",
     "jsr:@std/media-types@^1.1.0": "1.1.0",
-    "jsr:@std/net@^1.0.6": "1.0.6",
+    "jsr:@std/net@^1.0.7": "1.0.7",
     "jsr:@std/path@1.1.6": "1.1.6",
     "jsr:@std/path@^1.1.5": "1.1.6",
     "jsr:@std/path@^1.1.6": "1.1.6",
-    "jsr:@std/streams@^1.1.2": "1.1.2",
+    "jsr:@std/streams@^1.2.0": "1.2.0",
     "jsr:@zod/zod@4.6.7": "4.6.7",
     "npm:@fontsource/ibm-plex-mono@5.3.0": "5.3.0",
     "npm:@fontsource/ibm-plex-sans@5.3.0": "5.3.0",
     "npm:@tailwindcss/vite@4.3.5": "4.3.5_vite@8.4.1",
     "npm:@vitejs/plugin-vue@6.1.1": "6.1.1_vite@8.4.1_vue@3.5.47",
-    "npm:@vueuse/core@15.0.0": "15.0.0_vue@3.5.47",
-    "npm:chart.js@4.6.1": "4.6.1",
+    "npm:@vueuse/core@15.1.0": "15.1.0_vue@3.5.47",
+    "npm:chart.js@4.6.2": "4.6.2",
     "npm:echarts@6.1.0": "6.1.0",
-    "npm:flint-chart@1.1.0": "1.1.0",
+    "npm:flint-chart@1.1.1": "1.1.1",
     "npm:mupdf@1.28.6": "1.28.6",
-    "npm:plotly.js-basic-dist-min@4.3.0": "4.3.0",
+    "npm:plotly.js-basic-dist-min@4.3.1": "4.3.1",
     "npm:tailwindcss@4.3.5": "4.3.5",
     "npm:vega-lite@6.5.0": "6.5.0_vega@6.4.0",
     "npm:vega@6.4.0": "6.4.0",
@@ -67,8 +67,8 @@
     "@std/html@1.0.7": {
       "integrity": "175c818905a6e75743c69c251395e273d82698e58cfe7dd76268d70e28b8d8fe"
     },
-    "@std/http@1.1.3": {
-      "integrity": "73a98e05ff58aa18bea562d286172e6c815b1eddd4fcab194beda19e3683b88c",
+    "@std/http@1.1.4": {
+      "integrity": "4f1575226ca7c0df1df38b26d50265fed30869b2a63ab867edc5b92492150c8c",
       "dependencies": [
         "jsr:@std/cli@^1.0.32",
         "jsr:@std/encoding@^1.0.11",
@@ -87,8 +87,8 @@
     "@std/media-types@1.1.0": {
       "integrity": "c9d093f0c05c3512932b330e3cc1fe1d627b301db33a4c2c2185c02471d6eaa4"
     },
-    "@std/net@1.0.6": {
-      "integrity": "110735f93e95bb9feb95790a8b1d1bf69ec0dc74f3f97a00a76ea5efea25500c"
+    "@std/net@1.0.7": {
+      "integrity": "e0b995738cfe2ed56f64591d400e55f143cff164efd690343f2deb4cf4d06d86"
     },
     "@std/path@1.1.6": {
       "integrity": "c68485c2a4dfbb5ae3cc74fae4e8c4e5d874cf8a8ed12927917235c758b46cbe",
@@ -96,8 +96,8 @@
         "jsr:@std/internal@^1.0.14"
       ]
     },
-    "@std/streams@1.1.2": {
-      "integrity": "0249bf9b78a999f57032ca4d8e7ccaa57579090242640b35ddc948fbb745d3af"
+    "@std/streams@1.2.0": {
+      "integrity": "256b934254778f2bf45f5713b934209ff29e9b4b7fd4ec095219966813758c5f"
     },
     "@zod/zod@4.6.7": {
       "integrity": "6706868ce1e1907362e1bf008e298e482723345f0ba4125c43e5b9fd7960b186"
@@ -173,8 +173,8 @@
         "@jridgewell/sourcemap-codec"
       ]
     },
-    "@kurkle/color@0.3.4": {
-      "integrity": "sha512-M5UknZPHRu3DEDWoipU6sE8PdkZ6Z/S+v4dD+Ke8IaNlpdSQah50lz1KtcFBa2vsdOnwbbnxJwVM4wty6udA5w=="
+    "@kurkle/color@0.6.6": {
+      "integrity": "sha512-Bd1NjGyoe27ExXRIBu13YymFP6k/wFxpUkX97Z3RlofLFV43nECB2G8vETZzcZzz2Ct2oRzwYElX65lxyi5UNg=="
     },
     "@oxc-project/types@0.160.0": {
       "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="
@@ -366,8 +366,8 @@
     "@types/geojson@7946.0.16": {
       "integrity": "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="
     },
-    "@types/web-bluetooth@0.0.21": {
-      "integrity": "sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA=="
+    "@types/web-bluetooth@0.0.22": {
+      "integrity": "sha512-4O7kU0Ut0irZvFyk3EvgDrzFYBQI80Puhkb65I7eV6WTZX4iOo5zoDrEfjDBRB7x5Stz31csoHO4hAjSiRTALw=="
     },
     "@vitejs/plugin-vue@6.1.1_vite@8.4.1_vue@3.5.47": {
       "integrity": "sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==",
@@ -448,8 +448,8 @@
     "@vue/shared@3.5.47": {
       "integrity": "sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q=="
     },
-    "@vueuse/core@15.0.0_vue@3.5.47": {
-      "integrity": "sha512-Zv67h5mrk7YHDJsRObx+DXaCBz6RKBUpxqLesJ+3xZNPG6yuQs7ja7kg3veFrrouYLWAqydQ7CwGEbLVxB43Ng==",
+    "@vueuse/core@15.1.0_vue@3.5.47": {
+      "integrity": "sha512-OuZ5ecLw/sikX0HFjlJM/p/PkfL0567Ntfov9G0jYlw92QqZpPVikZOoB1Mpe4unZ+7E/QQ+uFpEgAjj2FYRbw==",
       "dependencies": [
         "@types/web-bluetooth",
         "@vueuse/metadata",
@@ -457,11 +457,11 @@
         "vue"
       ]
     },
-    "@vueuse/metadata@15.0.0": {
-      "integrity": "sha512-sfWE5LADAKJ0KnjtGliMdSN8Ij/L7uP6rXIZlgPloAI4zvvefbw6H5Lt7KJA6RqQOYgVqWF5Guj50HHMIzygBg=="
+    "@vueuse/metadata@15.1.0": {
+      "integrity": "sha512-yHKFelRTdQdp7vdjXXEw68Wh9v8OgyxWm1v1aHbGM6Z4qbqHhB6QgB8MTNB76pZYh22wPeALCdr8qjShlxPBHA=="
     },
-    "@vueuse/shared@15.0.0_vue@3.5.47": {
-      "integrity": "sha512-vbNXhGrbV53xPOMSyOzMHQRvhMgZf7oNDw2RChUetVxwTIEkInQ1joZ9JbT0G3z2n2AJNjvmCWeM9ySYrnvogA==",
+    "@vueuse/shared@15.1.0_vue@3.5.47": {
+      "integrity": "sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ==",
       "dependencies": [
         "vue"
       ]
@@ -472,8 +472,8 @@
     "ansi-styles@6.2.3": {
       "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg=="
     },
-    "chart.js@4.6.1": {
-      "integrity": "sha512-hJyniucsFmq//EvXYvJ6c6mahPoI3kaxdjVH8awTaJ/fDNWeSqqqArixMJWkWNN6fcYvPU3HneSANFNYtRi61g==",
+    "chart.js@4.6.2": {
+      "integrity": "sha512-xachB+pPHjp0syJi7llUBA1w3kMYl6NF3o7eVrvjnWCT+IB2zMaF2pX5UYDiwbbfsioFEIRnAjreNOMsGj5TIA==",
       "dependencies": [
         "@kurkle/color"
       ]
@@ -648,8 +648,8 @@
         "picomatch"
       ]
     },
-    "flint-chart@1.1.0": {
-      "integrity": "sha512-KQgstYiK7NHMBKcpmUcbDtZayv9NPfifNzeZPPrL36jJnduNyFPeeKf+rgfkQRSwnm2RQqfXhIxmqZDWfoZQ3Q==",
+    "flint-chart@1.1.1": {
+      "integrity": "sha512-izhATllY0b9sEPDzobovFQtFlAMK3iBboEzjC4sq/g1gRblfRjCfI1xEny2Ny0rIWgOV8b+69AM/aS+x5aGHSg==",
       "dependencies": [
         "@floating-ui/dom",
         "chart.js",
@@ -797,8 +797,8 @@
     "picomatch@4.0.7": {
       "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="
     },
-    "plotly.js-basic-dist-min@4.3.0": {
-      "integrity": "sha512-WNbx44cL+Z0dqTxMHeTJNKg/M7ldoTe3QcuknbnDba57IP/CXQiccIM0eyPT2glxvqQKrLzdyo5+mmDz16BXgA=="
+    "plotly.js-basic-dist-min@4.3.1": {
+      "integrity": "sha512-rx5OERWtxiA9ugbSOzzwU6owPdTVQvFx9weAMFaFhg1JuxIJ5xDR/Hm6w3SCTUbi4J/deiM1mCV7ReZUct5zkw=="
     },
     "plotly.js-dist-min@2.35.3": {
       "integrity": "sha512-sz2HLP8gkysLx/BanM2PtJTtZ1PLPwdHwMWNri2YxLBy3IOeuDsVQtlmWa4hoK3j/fi4naaD3uZJqH5ozM3zGg=="
@@ -1265,7 +1265,7 @@
       "jsr:@std/cli@1.0.32",
       "jsr:@std/encoding@1.0.11",
       "jsr:@std/fs@1.0.24",
-      "jsr:@std/http@1.1.3",
+      "jsr:@std/http@1.1.4",
       "jsr:@std/path@1.1.6",
       "jsr:@zod/zod@4.6.7",
       "npm:mupdf@1.28.6"
@@ -1278,11 +1278,11 @@
             "npm:@fontsource/ibm-plex-sans@5.3.0",
             "npm:@tailwindcss/vite@4.3.5",
             "npm:@vitejs/plugin-vue@6.1.1",
-            "npm:@vueuse/core@15.0.0",
-            "npm:chart.js@4.6.1",
+            "npm:@vueuse/core@15.1.0",
+            "npm:chart.js@4.6.2",
             "npm:echarts@6.1.0",
-            "npm:flint-chart@1.1.0",
-            "npm:plotly.js-basic-dist-min@4.3.0",
+            "npm:flint-chart@1.1.1",
+            "npm:plotly.js-basic-dist-min@4.3.1",
             "npm:tailwindcss@4.3.5",
             "npm:vega-lite@6.5.0",
             "npm:vega@6.4.0",
