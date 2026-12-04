@@ -273,6 +273,16 @@ tried, with no failed page. Its mistakes:
 - **Licence:** Google offers it under the Health AI Developer Foundations terms,
   not the Gemma licence.
 
+**`deno task map`** also uses `medgemma2:e4b` now. The four real reports have no
+unmatched names, so it was tried on the sample reports against a catalog with
+six gaps: four aliases dropped (`ALT (SGPT)`, `Total Chol`, `HDL-C`, `Clarity`)
+and two analytes removed (GGT, Free T4). In one 12 s reply it got 5 of 6 right:
+the three blood aliases, and both missing analytes as new ones with the right
+ids. It skipped `Clarity` (urine transparency) instead of suggesting the alias,
+which leaves the name unmatched rather than wrong, and left the new analytes'
+dashboard group empty, so they would go under "Other". Accepting and applying
+the five, then re-merging, worked end to end.
+
 **`qwen3-vl:4b-instruct`** fits in 5.7 GB, but on 5 real pages it returned valid
 JSON with no rows at all. Nothing caught that before; a page with no results now
 gets an extraction note on the review screen, whatever the model. On fictional
