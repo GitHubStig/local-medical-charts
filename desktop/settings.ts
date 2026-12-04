@@ -51,10 +51,10 @@ export const DEFAULT_OLLAMA_HOST = "http://localhost:11434";
 
 /**
  * The model chosen until someone picks another: small enough for an Apple
- * silicon Mac or a 12 GB graphics card, and it reads reports well enough
+ * silicon Mac or a 12 GB graphics card, and the most accurate small model tried
  * (docs/ocr-models.md).
  */
-export const DEFAULT_OCR_MODEL = "qwen3-vl:4b";
+export const DEFAULT_OCR_MODEL = "medgemma2:e4b";
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",

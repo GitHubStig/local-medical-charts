@@ -217,7 +217,7 @@ Deno.test("a working setup passes all three checks, sending the test image", asy
 });
 
 Deno.test("a model that puts its reading in thinking still passes", async () => {
-  // qwen3-vl:4b does, even with thinking switched off.
+  // qwen3-vl:4b did before Ollama 0.40, even with thinking switched off.
   await withFakeOllama({ inThinking: true }, async (host) => {
     const test = await createOllamaService({ testImage: tinyImage }).test(
       host,

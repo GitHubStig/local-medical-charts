@@ -136,7 +136,7 @@ Deno.test("real bindings: OCR checks use the saved Ollama address and model", as
     await b.testOcr();
     assertEquals(calls, [
       ["listModels", "http://localhost:11434"],
-      ["test", "http://localhost:11434", "qwen3-vl:4b"],
+      ["test", "http://localhost:11434", "medgemma2:e4b"],
       ["test", "http://192.168.1.20:11434", "qwen3.8:27b-mlx"],
     ]);
   } finally {

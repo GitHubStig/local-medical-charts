@@ -85,7 +85,7 @@ Deno.test("the defaults are the system theme, Vega-Lite, a smooth line and the s
     chartCurve: "smooth",
     chartTheme: "app",
     ollamaHost: "http://localhost:11434",
-    ocrModel: "qwen3-vl:4b",
+    ocrModel: "medgemma2:e4b",
     notifyWhenRead: true,
   });
 });

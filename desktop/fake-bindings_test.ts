@@ -49,7 +49,7 @@ Deno.test("fake bindings: OCR setup answers from a fictional model list, with th
   assert(list.ok);
   assertEquals(
     list.models.filter((m) => m.readsImages).map((m) => m.name),
-    ["gemma3:27b", "qwen3-vl:4b", "qwen3.8:27b-mlx"],
+    ["gemma3:27b", "medgemma2:e4b", "qwen3.8:27b-mlx"],
   );
 
   // The recommended model is chosen from the start.

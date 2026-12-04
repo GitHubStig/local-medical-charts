@@ -31,7 +31,7 @@ import {
 const DEFAULTS = {
   input: ".data/pipeline/images",
   output: ".data/pipeline/readings",
-  model: "qwen3-vl:4b",
+  model: "medgemma2:e4b",
   host: "http://localhost:11434",
   retries: "2",
   context: "16384",

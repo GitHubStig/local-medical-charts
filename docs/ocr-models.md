@@ -18,12 +18,15 @@ installed model that reads images.
   JSON schema, as the app reads pages; and, for OCR-only models, their own short
   prompts, scored by finding each result in the text they returned.
 
-Tested September 2026 on an Apple silicon Mac with Ollama.
+Tested September 2026 on an Apple silicon Mac with Ollama, except
+[December 2026](#december-2026-a-new-default), which used a fresh set of pages
+and Ollama 0.40.20.
 
-The app and the command-line tools now use `qwen3-vl:4b` by default. The earlier
-readings in `.data/pipeline/readings/` were made with `qwen3.8:27b-mlx`; to
-repeat them, pass `--model qwen3.8:27b-mlx` to `deno task ocr` and
-`deno task map`.
+The app and the command-line tools now use `medgemma2:e4b` by default, and used
+`qwen3-vl:4b` until December 2026, when it stopped working on current Ollama.
+The earlier readings in `.data/pipeline/readings/` were made with
+`qwen3.8:27b-mlx`; to repeat them, pass `--model qwen3.8:27b-mlx` to
+`deno task ocr` and `deno task map`.
 
 ## Large general vision models (the app's prompt and schema)
 
@@ -92,20 +95,21 @@ reports are read, so it fails them.
 little of the page correctly to use: most rows are missing, and many it did
 return are merged or renamed. Loaded, it's also too large for an 8 GB machine.
 
-**`qwen3-vl:4b`** is the first small model close to the large ones (figures
-above are with the current prompt; see [Prompt changes](#prompt-changes)). On
-the real scans it read all 17 pages with no failures and one retry, and missed 5
-rows across three pages. Of the differences from the reference, ranges were the
-most common (17), then values (8), markers (4) and units (4); the reference is
-itself unchecked, so some of these may be the reference's mistakes. On real
-scans it isn't much faster than the large models (49 s against about a minute a
-page).
+**`qwen3-vl:4b`** (no longer works on Ollama 0.40.20; see
+[December 2026](#december-2026-a-new-default)) is the first small model close to
+the large ones (figures above are with the current prompt; see
+[Prompt changes](#prompt-changes)). On the real scans it read all 17 pages with
+no failures and one retry, and missed 5 rows across three pages. Of the
+differences from the reference, ranges were the most common (17), then values
+(8), markers (4) and units (4); the reference is itself unchecked, so some of
+these may be the reference's mistakes. On real scans it isn't much faster than
+the large models (49 s against about a minute a page).
 
 - **Fit:** 5.5 GB loaded with the app's 16k context. That should fit a 12 GB
   graphics card, but is likely too tight for an 8 GB Mac, where macOS lets the
   GPU use only part of the memory. It has since run well on an Apple silicon Mac
   and on a PC with a 12 GB NVIDIA graphics card; an 8 GB Mac is still untried.
-  It's the app's default model.
+  It was the app's default model until December 2026.
 - **Quirk:** with thinking off and a JSON `format`, Qwen3-VL returns its whole
   reply in `thinking` and leaves `content` empty. Before the client fell back to
   `thinking`, every page failed; the results above are with the fallback.
@@ -191,13 +195,96 @@ request at a time. The 150 dpi pages are the ones used everywhere above.
   300 dpi scan costs the large model about twice the time of a 150 dpi one.
 - Clean pages only: noisy scans and photos may need more pixels than these do.
 
+## December 2026: a new default
+
+After Ollama updated itself to 0.40.20, `qwen3-vl:4b` stopped producing
+readings, so its replacement was tested. Each model went through the app's
+prompt, schema and page reader (`chatJson`), one run at a time.
+
+- **Fictional pages:** the September pages weren't kept, so three were drawn
+  again from `samples/` (36 rows, 39 results), set in Courier with the app's
+  `simplePdf` and rendered with mupdf at 150 dpi. They are plainer than the
+  September pages, so the figures don't compare row for row.
+- **Real reports:** four scanned PDFs (24 pages), scored against the merged
+  `qwen3.8:27b-mlx` reports in `.data/pipeline/readings/` (238 rows, 262
+  results), which are still unchecked. Only counts were recorded.
+
+### Why `qwen3-vl:4b` stopped working
+
+The model hadn't changed: its registry digest matched the copy pulled in
+October, and its weights are the same as `qwen3-vl:4b-thinking`. On Ollama
+0.40.20 it reasons before answering whatever the request says, and 0.40.21 is
+the same. With `think: false`, with no `think` field, with `/no_think` in the
+prompt and with `think: true`, a fictional page spent all 6,000 allowed tokens
+in `thinking` and wrote no JSON. Through the app's reader, the first 4 real
+pages each failed after three attempts, at 4 to 8 minutes a page, and the run
+was stopped.
+
+Which Ollama release changed this isn't recorded. The nearest release note is
+0.40.17's "Disabling thinking now maps to the model's lowest supported reasoning
+level", and [ollama#17978](https://github.com/ollama/ollama/issues/17978)
+describes the same symptom with thinking on. The client's fallback to `thinking`
+doesn't help: `thinking` now holds the reasoning, not the reply.
+
+`qwen3-vl:4b-instruct` is the same size without thinking, and `medgemma2:e4b` is
+Google's medical Gemma (8B, NVFP4 through MLX), whose thinking can be switched
+off.
+
+### Results
+
+| Fictional pages (39 results)       | `medgemma2:e4b` | `qwen3-vl:4b-instruct` | `qwen3-vl:4b`             |
+| ---------------------------------- | --------------- | ---------------------- | ------------------------- |
+| Pages read                         | 3 of 3          | 3 of 3                 | 2 of 3, after a long stop |
+| Rows found                         | 36 of 36        | 35 of 36               | 23 of 36                  |
+| Values, units, ranges, flags right | 39, 39, 38, 39  | 36, 37, 37, 37         | 24, 25, 24, 24            |
+| Time per page                      | 32 s            | 27 s                   | 131 s                     |
+
+| Real scans (24 pages, 262 results)       | `medgemma2:e4b` | `qwen3-vl:4b-instruct` |
+| ---------------------------------------- | --------------- | ---------------------- |
+| Failed pages, retries                    | 0, 0            | 0, 0                   |
+| Pages with none of their rows            | 1 (3 rows)      | 5 (41 rows)            |
+| Rows found (of 238)                      | 228             | 188                    |
+| Values / units agree                     | 245 / 248       | 203 / 199              |
+| Ranges / flags agree                     | 223 / 234       | 180 / 195              |
+| Rows the reference doesn't have          | 28              | 7                      |
+| Header fields                            | 25 of 28        | 24 of 28               |
+| Collected date filled from another label | 1 of 4 reports  | 1 of 4 reports         |
+| Time per page                            | 36 s (18–51 s)  | 44 s (20–82 s)         |
+| Memory, loaded with the 16k context      | 7.9 GB          | 5.7 GB                 |
+
+**`medgemma2:e4b`** is now the app's default: the most accurate small model
+tried, with no failed page. Its mistakes:
+
+- On a fictional page it read `(Ref.Range:>= 60)` as `(Ref.Range:= 60)`, losing
+  the comparison; ranges were again the most common difference on real scans.
+- It filled collected and requested dates from the Received and Reported lines,
+  which the prompt asks it not to do.
+- On one real page with no results it returned 5 rows, likely an interpretation
+  table read as results; some of its 28 extra rows may be rows the reference
+  missed.
+- On Test connection's one-line page, its first attempt writes the provider's
+  name and then only blank lines, every time (3 of 3 on 0.40.21). The client
+  stops it as repeating, and the retry passes, so the test takes about 30 s
+  longer. No real or fictional report page did this.
+- Fictional pages took 53 s a page on Ollama 0.40.21, against 32 s on 0.40.20,
+  with the same readings.
+- **Fit:** 7.9 GB loaded, too large for an 8 GB Mac and tight on a 12 GB
+  graphics card (untried).
+- **Licence:** Google offers it under the Health AI Developer Foundations terms,
+  not the Gemma licence.
+
+**`qwen3-vl:4b-instruct`** fits in 5.7 GB, but on 5 real pages it returned valid
+JSON with no rows at all, which nothing in the app catches: those pages would be
+saved empty. On fictional pages it read `HbA1c` as `HbAlc` once and kept a `*`
+marker in the value as well as the marker.
+
 ## Ideas not yet tried
 
 1. **Two steps:** `glm-ocr` transcribes the page, then a small text-only model
    (3–4B) turns the text into the app's JSON. Loaded one after the other, memory
    stays around 3 GB.
-2. **`qwen3-vl:4b` on smaller machines:** check it actually loads and keeps its
-   speed on a 12 GB graphics card and an 8 GB Mac.
+2. **`medgemma2:e4b` on a 12 GB graphics card:** check it loads and keeps its
+   speed there; at 7.9 GB it won't fit an 8 GB Mac.
 3. Harder pages (phone photos, skew, compression) to separate the large models.
 4. **Real scans at lower resolution:** read the real scans as they are and
    shrunk to 150 dpi, to see whether a lower limit for scans (now 3,508 pixels)

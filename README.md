@@ -33,9 +33,10 @@ address to start with no reports.
 - **[Deno](https://deno.com) 2.9.** It's the only thing to install: no Node.js,
   and never `npm install`, which would bypass the lockfile and pinned versions.
 - **[Ollama](https://ollama.com) with a vision model**, only to read real PDFs
-  and photos. The app uses `qwen3-vl:4b` unless you choose another
-  (`ollama pull qwen3-vl:4b`). It needs about 5.5 GB of memory and runs on an
-  Apple silicon Mac or a PC with a 12 GB graphics card. Larger models such as
+  and photos. The app uses `medgemma2:e4b` unless you choose another
+  (`ollama pull medgemma2:e4b`; Google offers it under its Health AI Developer
+  Foundations terms). It needs about 8 GB of memory and runs on an Apple silicon
+  Mac with 16 GB or a PC with a 12 GB graphics card. Larger models such as
   `qwen3.8:27b-mlx` (18–20 GB) read scans a little more accurately; see
   [the models tried](docs/ocr-models.md).
 

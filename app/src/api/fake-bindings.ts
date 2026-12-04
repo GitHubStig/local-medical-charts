@@ -71,10 +71,10 @@ const FAKE_MODELS: OcrModel[] = [
     contextLength: 2048,
   },
   {
-    name: "qwen3-vl:4b",
+    name: "medgemma2:e4b",
     readsImages: true,
-    parameterSize: "4.4B",
-    contextLength: 262144,
+    parameterSize: "8.0B",
+    contextLength: 131072,
   },
   {
     name: "qwen3.8:27b-mlx",
