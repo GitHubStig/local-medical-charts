@@ -51,7 +51,9 @@ Code Vue extension.
 
 ### Checking the UI
 
-- **In a browser:** run `deno task dev` and look at the change. A headless
+- **In a browser:** run `deno task dev` and look at the change at
+  <http://127.0.0.1:5170/>. The port is fixed (`strictPort`), so if another
+  program holds it, the task stops with an error instead of moving. A headless
   Chromium or Edge driven over the DevTools protocol works well for scripted
   checks. The fake bindings behave like the real ones, because the same contract
   tests run against both (`desktop/contract_suite.ts`).

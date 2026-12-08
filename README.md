@@ -22,11 +22,11 @@ deno install
 deno task dev
 ```
 
-This opens the app in your browser with two fictional patients already loaded.
-Adding a PDF or photo there pretends to read it, so you can also see the imports
-panel and the review screen; a fictional report comes back after a few seconds.
-Reports you add aren't kept, so reload to start again. Add `?empty` to the
-address to start with no reports.
+This serves the app at <http://127.0.0.1:5170/> with two fictional patients
+already loaded. Adding a PDF or photo there pretends to read it, so you can also
+see the imports panel and the review screen; a fictional report comes back after
+a few seconds. Reports you add aren't kept, so reload to start again. Add
+`?empty` to the address to start with no reports.
 
 ## What you need
 

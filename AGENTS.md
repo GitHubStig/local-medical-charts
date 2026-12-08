@@ -107,7 +107,12 @@ Details are in [docs/development.md](docs/development.md#checks).
   `deno task classes` must pass.
 - `vue-tsc` doesn't run under Deno; type-check modules with `tsc` against
   `app/tsconfig.json` where it matters.
-- **UI:** check in `deno task dev` with a headless browser over DevTools.
+- **UI:** check in `deno task dev` (always <http://127.0.0.1:5170/>) with a
+  headless browser over DevTools.
+- **Stop only what you started, by process ID.** Note the PID of each server or
+  browser you start and `kill` that PID. Never `pkill -f` or `killall` by name:
+  other projects' dev servers run the same Vite path, and a pattern stops them
+  too.
 - **Desktop-only behaviour:** the WebKit window can't be driven over DevTools;
   run a small desktop app using `createBindings` with an in-memory store.
 
