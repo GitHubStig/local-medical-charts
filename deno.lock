@@ -27,7 +27,7 @@
     "npm:@vueuse/core@15.1.0": "15.1.0_vue@3.5.47",
     "npm:chart.js@4.6.2": "4.6.2",
     "npm:echarts@6.1.0": "6.1.0",
-    "npm:flint-chart@1.1.1": "1.1.1",
+    "npm:flint-chart@1.2.1": "1.2.1",
     "npm:mupdf@1.28.6": "1.28.6",
     "npm:plotly.js-basic-dist-min@4.3.1": "4.3.1",
     "npm:tailwindcss@4.3.5": "4.3.5",
@@ -648,8 +648,8 @@
         "picomatch"
       ]
     },
-    "flint-chart@1.1.1": {
-      "integrity": "sha512-izhATllY0b9sEPDzobovFQtFlAMK3iBboEzjC4sq/g1gRblfRjCfI1xEny2Ny0rIWgOV8b+69AM/aS+x5aGHSg==",
+    "flint-chart@1.2.1": {
+      "integrity": "sha512-VSAcJArzQQ0ZVkMV74A1sEfeiNUC9oV+3Fhjit8cQWaGAk0ecqSlq9uAep48aZg5zrwtPqLtFLteE27HXOSbBg==",
       "dependencies": [
         "@floating-ui/dom",
         "chart.js",
@@ -1281,7 +1281,7 @@
             "npm:@vueuse/core@15.1.0",
             "npm:chart.js@4.6.2",
             "npm:echarts@6.1.0",
-            "npm:flint-chart@1.1.1",
+            "npm:flint-chart@1.2.1",
             "npm:plotly.js-basic-dist-min@4.3.1",
             "npm:tailwindcss@4.3.5",
             "npm:vega-lite@6.5.0",
