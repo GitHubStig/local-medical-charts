@@ -1,12 +1,19 @@
 # Chart interactivity from Flint
 
-- **Status:** Waiting on Flint; checked against flint-chart 1.1.0.
+- **Status:** Waiting on Flint; checked against flint-chart 1.2.1.
 
 In 1.1 each library's interactive renderer is exported
 (`createVegaInteractiveRenderer` and the others), and every chart gets a
 nearest-mark tooltip, legend dimming and zoom by default. Both still take the
 chart input and draw it themselves, and other libraries still ignore
 interactions, so the points below stand.
+
+1.2 lets `mountChart` take renderers of the app's own (`renderers`), but a
+renderer is handed the chart input, not the assembled spec, so wrapping one
+still leaves nowhere to add the overlays. Its `annotate-region` and
+`annotate-reference` would draw the reference bands and a median line, but only
+inside `mountChart` and only in Vega-Lite
+([the bands feature request](flint-reference-bands.md)).
 
 Flint 1.0 adds interactions: click and hover highlight, brushing, zoom and pan,
 annotations, and linked charts. Under

@@ -6,4 +6,7 @@
 - **"Distance from range" lollipop:** a stem from the lab range's edge to each
   result outside it.
 - **Median line:** an optional dashed "Your median" line in the large view,
-  never replacing the reference band.
+  never replacing the reference band. Flint 1.2's `annotate-reference` draws
+  one, but only through `mountChart` in Vega-Lite; the
+  [bands feature request](flint-reference-bands.md) asks for it in every
+  library's static output.
